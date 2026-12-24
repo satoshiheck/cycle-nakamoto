@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>High-end bike finds</title>
+<meta name="claude:search" content="A deal finder page listing 60 high-end road and gravel bikes found on Facebook Marketplace between 20,000 and 100,000 pesos, with haggle targets and the resale price needed for 5,000 pesos profit. Black and white cards with search, sorting, filters and links to each listing, like a live scan dashboard.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f4f4f4,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+header{background:#0b0b0b;color:#fff;padding:22px 16px 20px}.hw{max-width:1000px;margin:0 auto}header h1{margin:8px 0 0;font-size:clamp(28px,6vw,44px);line-height:1.05;letter-spacing:-.01em}header p{margin:8px 0 0;color:#bdbdbd;font-size:15px;max-width:640px}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#7ee2a0;border:1px solid #2c5a3b;border-radius:999px;padding:3px 10px}.live i{width:8px;height:8px;border-radius:50%;background:#3ddc6f;animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.25}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.stats div{background:#1a1a1a;border-radius:12px;padding:10px}.stats strong{display:block;font-size:24px;line-height:1.1}.stats small{color:#9a9a9a;font-size:12px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools input,.tools select{font:inherit;font-size:16px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);color:var(--ink)}.tools input{flex:1 1 220px}
+main{max-width:1000px;margin:0 auto;padding:14px 16px 40px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.bar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.c{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;gap:8px;align-items:flex-start}.top b{flex:1;font-size:16px;line-height:1.3}.p{font-weight:800;font-size:17px;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.t{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft)}
+.t.star{background:#137a37;color:#fff}.t.near{background:light-dark(#e6effb,#0f2340);color:light-dark(#1f5fbf,#7fb0ff)}.t.new{background:#0b0b0b;color:#fff}:root[data-theme=dark] .t.new,.t.new{outline:1px solid var(--line)}.t.warn{background:light-dark(#fff4d6,#3a2c08);color:light-dark(#8a5a00,#f0c46a)}
+.m{font-size:13px;color:var(--mut)}.n{font-size:14px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nums div{background:var(--soft);border-radius:8px;padding:6px 8px}.nums small{display:block;font-size:11px;color:var(--mut)}.nums strong{font-size:15px}
+a.btn{margin-top:auto;text-align:center;padding:10px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.note{font-size:13px;color:var(--mut);margin:10px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="hw"><span class="live"><i></i>Live scan · Dec 24, 6:40 PM</span>
+<h1>Cycle Nakamoto deal finder</h1><p>High-end road and gravel bikes, ₱20k–100k, scanned from Facebook Marketplace and groups. Sorted with haggle targets and the resale you need for ₱5k profit.</p>
+<div class="stats"><div><strong id="nBikes">—</strong><small>bikes found</small></div><div><strong id="nStar">—</strong><small>standouts</small></div><div><strong id="nNear">—</strong><small>near Cabuyao</small></div><div><strong id="avg">—</strong><small>average ask</small></div></div></div></header>
+<main>
+<div class="tools"><label class="sr" for="q" style="position:absolute;left:-9999px">Search</label><input id="q" type="search" placeholder="Search brand, model or place"><label for="sort" style="position:absolute;left:-9999px">Sort</label><select id="sort"><option value="star">Best first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="bar" id="bar"><button class="on" data-f="all">All</button><button data-f="star">⭐ Standouts</button><button data-f="near">Near Cabuyao</button><button data-f="new">New this scan</button><button data-f="u40">Under ₱40k</button></div>
+<div class="grid" id="grid"></div>
+<p class="note">"Resell for" is the price you need to sell at to clear ₱5,000 profit after ₱800 costs if you get it 30% off. I couldn't confirm resale values for premium brands, so check comparable sold listings first. Fakes are common for S-Works, Canyon and Cervelo: always ask for the serial number and close-up photos. FB group posts I found were mostly parts-outs, swaps or already sold, so almost all of these are from Marketplace. Skipped: MTBs, hybrids, swap-only posts and your own Cabuyao listings.</p>
+</main>
+<script>
+{
+const B=[
+["4750009395281592",30000,"Eddy Merckx EMX-1 full carbon","Biñan",1,1,"105 R7000 + Ultegra R8000 RD, ITM wheels, Selle Italia. Was ₱50k. Real spec list with serial."],
+["1673916897116404",35000,"Cannondale SuperSix EVO full carbon","Quezon City",1,0,"Was ₱45k. SuperSix is a premium race frame. Ask for the year and groupset."],
+["1179528014458984",38000,"Specialized Roubaix Pro","Silang",1,1,"Pro-level carbon endurance bike. Ask for the year, size and groupset."],
+["4195866960549177",26000,"Argon 18 Radon RN86 carbon, Shimano 105","Bacoor",1,1,"Premium Canadian brand with 105, at a low price."],
+["2229547647959935",28888,"Bianchi carbon bike","Pasay",1,0,"Bianchi carbon resells well. Ask for the model and build."],
+["3969469693193875",42000,"Giant TCR Advanced 3 (2023)","Taytay",1,0,"Recent carbon TCR. Strong resale brand."],
+["1430205519186959",39500,"Sagmit Demone s49, straight 105 R7000","—",0,0,"Full 105 R7000 build with carbon parts."],
+["2114979639491055",35000,"Wilier Montegrappa, XS","Taguig",0,0,"Italian brand. XS is a small buyer pool."],
+["1114577681600668",33000,"Merida Scultura 200 Disc","Makati",0,0,"Disc road bike from a trusted brand."],
+["2091321554866423",23000,"Merida Scultura 95","—",1,0,"Listed as highly negotiable. Good haggle target."],
+["1194424586866247",30000,"Full carbon, Ultegra groupset","Quezon City",1,0,"Ultegra alone is worth a lot. Ask for the frame brand."],
+["1540912377937238",29000,"Trek carbon road bike","Pulilan",0,0,"Was ₱31k. Ask for the model (Emonda, Domane or Madone)."],
+["1073264255794721",29000,"Cannondale CAAD Optimo","Imus",0,1,"Was ₱31k. Alloy, but a respected brand."],
+["1891156965492863",24888,"Specialized Allez E5 (2015), size 56","San Fernando",0,0,"Same frame family as the one you sell at ₱14,999 (frameset only)."],
+["1396924072411395",47000,"S-Works Tarmac SL6 frameset (rim)","San Fernando, Pampanga",1,0,"Reposted 6 times. Big flip if real, but verify it's authentic first.",1],
+["1928295211941773",55000,"Giant TCR, XS","San Pedro",0,1,"Near you. Ask whether it's Advanced (carbon) or SL (alloy)."],
+["1029333473028981",40000,"RB lightweight, rush sell/swap","Antipolo",0,0,"Was ₱55k. Rush seller, so room to haggle."],
+["2242961832949341",60000,"Elves Vanyar SL, small 46/51","Guagua",0,0,"The SL is the higher-end Vanyar. Compare with your own Vanyar price."],
+["2644079412722618",69999,"Elves Avari","Manila",0,0,"Another listing asks ₱70k for an Avari, so it's priced at market."],
+["1211336411836736",24000,"Twitter R10 full carbon","Manila",0,0,"Budget carbon brand. Low price."],
+["1619433909946489",29000,"Java Siluro, Sora","Batangas City",0,0,"Aero look with an entry groupset."],
+["1181792464224228",30000,"Sagmit Afield","Santo Tomas",0,1,"Near you. Ask the build."],
+["1510090617895292",35000,"Pinewood Katana Pro","Imus",0,1,"Pinewood's top aero frame."],
+["2282404745951616",20000,"Pinewood Ares GTR (2020)","Muntinlupa",0,1,"Cheapest on the list."],
+["1550087770272817",38000,"Cannondale CAAD10 Black LTD","Santa Rosa",0,1,"Next to you. Premium alloy."],
+["1736973554488953",45000,"Trek Emonda S5","Dasmariñas",0,1,"Carbon Trek, near you."],
+["2210217516240730",58000,"Merida Reacto, 105 R7100 + Elitewheels 45mm carbon","—",0,0,"Aero bike with 12-speed 105 and carbon wheels."],
+["1151798467774504",54000,"Trek Domane gravel build, 105 hydraulic","Dasmariñas",0,1,"Hydraulic 105 adds value. Near you."],
+["1209482164974086",85000,"Canyon Grail CF SL carbon (gravel)","Quezon City",0,0,"Premium German brand. Verify it's authentic.",1],
+["2240669536526954",80000,"Cannondale CAAD12","Pasay",0,0,"Pricey for an alloy frame. Haggle hard or skip."],
+["1030520952909031",20000,"Sunpeed Mars v1, rush nego","Siniloan, Laguna",1,1,"Rush and negotiable. Carbon aero frame, cheapest in Laguna."],
+["1955077505923878",33000,"Full carbon road bike, 2x9, small","Malabon",0,0,"Full carbon frame with a Sora-level 2x9 drivetrain."],
+["1491649952380512",30000,"Twitter Sniper Pro (repainted)","Antipolo",0,0,"Carbon aero frame. Repaint means checking for hidden damage."],
+["4722684808049329",35000,"Fuji cyclocross","Mandaluyong",0,0,"Fuji is a solid Japanese brand. Cross bikes double as gravel bikes."],
+["1037026225500948",37999,"Kespor GSX gravel, Shimano GRX","Caloocan",0,0,"GRX is Shimano's gravel groupset and holds its value."],
+["2654770125025552",20000,"Merida road bike, alloy frame + carbon fork","—",0,0,"Merida brand with carbon fork, stem and bar."],
+["2967644553622711",42000,"Road bike (forsale!!)","Cainta",0,0,"Title says nothing. Open it to see the brand."],
+["1438676305011229",27000,"Road bike (FS)","Taguig",0,0,"Title says nothing. Open it to see the brand."],
+["1558075759583113",22000,"Decathlon Triban RC 120 gravel","Calumpit",0,0,"Popular entry gravel bike. Sells fast."],
+["2396019564479609",50000,"Trek Emonda ALR, size 54","Quezon City",0,0,"Trek's premium alloy race frame. Seller also open to swaps."],
+["2161463391140849",32000,"Giant TCR Advanced (carbon)","Pasay",1,0,"Carbon TCR at ₱32k. One of the cheapest real TCRs out there.",0,1],
+["1209150548121774",55000,"Full carbon performance road bike, Ultegra","Taguig",1,0,"Full Ultegra build. Ask for the frame brand.",0,1],
+["1168143902383010",55000,"Merida Scultura 4000, Bahrain edition, full carbon","—",1,0,"Was ₱70k. Team-edition paint sells well.",0,1],
+["1661953328633844",52000,"S-Works Tarmac SL3 with freebies","Las Piñas",1,0,"Was ₱68k. Older S-Works but still a premium name. Check authenticity.",1,1],
+["1916705399768157",25000,"Bianchi Via Nirone 7, rush","Santa Rosa",1,1,"Rush sale next to you. Bianchi resells fast.",0,1],
+["1440045844867372",0,"Orbea carbon, Ultegra","Los Baños",1,1,"Price is in the post. Orbea + Ultegra near you.",0,1],
+["2137586196911499",0,"Cannondale SuperSix EVO","Tagaytay",1,1,"Price is in the post (looks like about ₱55k). Premium race frame near you.",0,1],
+["1458156693192149",60000,"Specialized Allez Sprint (authentic)","Angeles City",0,0,"Was ₱80k. Allez Sprint is Specialized's top alloy race bike.",0,1],
+["1607845930646908",50000,"Basso Laguna carbon road bike","Dasmariñas",0,1,"Italian carbon brand, near you.",0,1],
+["1962640708043200",25000,"Bianchi XL Boron Reparto Corse","Manila",0,0,"Classic Bianchi race frame. Collectors like these.",0,1],
+["1918680859327293",40000,"Pinarello Dogma F12","San Fernando, Pampanga",0,0,"₱40k is far too low for a real F12. Very likely a replica. Verify before anything.",1,1],
+["1215638201027575",40000,"Cannondale CAAD10 whole bike","Parañaque",0,0,"Was ₱45k. Premium alloy race bike.",0,1],
+["4108002452827847",65000,"Specialized Diverge (gravel)","Manila",0,0,"Popular gravel bike. Ask for the model level.",0,1],
+["1462231162752444",57000,"Elves Nandor Pro full carbon","San Juan",0,0,"Sale at ₱57k or swap for a gravel bike.",0,1],
+["1812207393269644",25000,"Carbon road frame, size 54","Pasig",0,0,"Frame only. Ask for the brand.",0,1],
+["1793976401675861",48000,"Giant road bike","Cainta",0,0,"Ask for the model (TCR, Propel or Contend).",0,1],
+["1646156623371368",0,"Bianchi Sempre Pro full carbon","Antipolo",0,0,"Price is in the post. Sale or swap.",0,1],
+["1214517141137578",0,"Twitter Stealth Pro full carbon, 105 R7100 RD","Bacoor",0,1,"Price is in the post. 12-speed 105 derailleur.",0,1],
+["1044181394665184",0,"Bianchi Aria, size 50","Calamba",0,1,"Price is in the post (looks like about ₱90k). Aero Bianchi near you.",0,1],
+["1830027771535981",42999,"Giant Trinity, XS (time trial)","Taguig",0,0,"TT bike. Smaller buyer pool, but a premium frame.",0,1]];
+const peso=n=>"₱"+Math.round(n).toLocaleString("en-PH");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let F="all";
+const $=i=>document.getElementById(i);
+$("nBikes").textContent=B.length;$("nStar").textContent=B.filter(b=>b[4]).length;$("nNear").textContent=B.filter(b=>b[5]).length;{const pr=B.filter(b=>b[1]);$("avg").textContent=peso(pr.reduce((a,b)=>a+b[1],0)/pr.length)}
+const draw=f=>{F=f;const q=$("q").value.toLowerCase().trim(),so=$("sort").value;
+  const L=B.map((b,i)=>[b,i]).filter(([b])=>(f==="all"||(f==="star"&&b[4])||(f==="near"&&b[5])||(f==="u40"&&b[1]&&b[1]<40000)||(f==="new"&&b[8]))&&(!q||(b[2]+" "+b[3]+" "+b[6]).toLowerCase().includes(q)))
+   .sort((x,y)=>so==="low"?(x[0][1]||1e9)-(y[0][1]||1e9):so==="high"?y[0][1]-x[0][1]:(y[0][4]-x[0][4])||(y[0][5]-x[0][5])||x[1]-y[1]).map(x=>x[0]);
+  $("grid").innerHTML=L.length?"":'<p class="note">No bikes match. Try another word.</p>';
+  $("grid").innerHTML+=L.map(([id,p,t,loc,star,near,note,warn,isNew])=>{
+  const o30=Math.round(p*.7/100)*100,o40=Math.round(p*.6/100)*100;
+  const nums=p?`<div class="nums"><div><small>Haggle target (30–40% off)</small><strong>${peso(o40)}–${peso(o30)}</strong></div><div><small>Resell for ₱5k profit</small><strong>${peso(o30+5800)}+</strong></div></div>`:`<div class="nums"><div style="grid-column:1/-1"><small>Price</small><strong>In the post. Message the seller</strong></div></div>`;
+  return `<div class="c"><div class="top"><b>${esc(t)}</b><span class="p">${p?peso(p):"Ask"}</span></div>
+  <div class="tags">${star?'<span class="t star">⭐ Standout</span>':''}${near?'<span class="t near">Near you</span>':''}${isNew?'<span class="t new">New</span>':''}${warn?'<span class="t warn">Check authentic</span>':''}<span class="t">${esc(loc)}</span></div>
+  <div class="n">${esc(note)}</div>
+  ${nums}
+  <a class="btn" href="https://www.facebook.com/marketplace/item/${id}/">Open listing</a></div>`}).join("")};
+$("q").addEventListener("input",()=>draw(F));$("sort").addEventListener("change",()=>draw(F));
+document.getElementById("bar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#bar button").forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.f)});
+draw("all");
+}
+</script>
+</body></html>
